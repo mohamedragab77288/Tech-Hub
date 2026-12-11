@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic page information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — TechHub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind dark mode setting -->
+    <script>
+        tailwind.config = {
+            darkMode: "class"
+        };
+    </script>
+
+    <!-- Load saved theme before page rendering -->
+    <script>
+        (function () {
+            document.documentElement.classList.add("js");
+
+            var savedTheme = localStorage.getItem("techhub_theme");
+            var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+            if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="checkout" class="antialiased">
+
+    <!-- Header wrapper -->
+    <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
+            <!-- Website logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-400 text-white flex items-center justify-center text-sm shadow-md shadow-blue-200 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+
+                <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                    Tech<span class="text-blue-600">Hub</span>
+                </span>
+            </a>
+            <!-- /website logo -->
+
+            <!-- Header actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="theme-toggle" title="Toggle dark mode" class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-yellow-300 hover:text-blue-600 hover:border-blue-300 transition-all">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div id="nav-area" class="flex items-center gap-2 sm:gap-3"></div>
+            </div>
+            <!-- /header actions -->
+
+        </div>
+    </header>
+    <!-- /header wrapper -->
+
+    <!-- Checkout section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+
+        <!-- Page title -->
+        <div class="reveal mb-8">
+            <a href="index.html" class="text-sm text-blue-600 font-semibold hover:underline inline-flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-arrow-left"></i>
+                Continue shopping
+            </a>
+
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                Checkout
+            </h1>
+
+            <p class="text-slate-500 dark:text-slate-400 mt-2">
+                Review your cart and complete your order.
+            </p>
+        </div>
+        <!-- /page title -->
+
+        <!-- Success message -->
+        <div id="order-success" class="hidden reveal mb-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 rounded-2xl p-4">
+            <p class="font-semibold">
+                <i class="fa-solid fa-circle-check mr-2"></i>
+                Your order has been placed successfully.
+            </p>
+        </div>
+        <!-- /success message -->
+
+        <div class="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
+
+            <!-- Cart items card -->
+            <section class="reveal bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-slate-900/40 overflow-hidden transition-colors">
+
+                <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-700">
+                    <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                        Your items
+                    </h2>
+                </div>
+
+                <div id="checkout-items" class="p-5 space-y-3"></div>
+
+            </section>
+            <!-- /cart items card -->
+
+            <!-- Order summary -->
+            <aside class="reveal bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-slate-900/40 p-5 transition-colors lg:sticky lg:top-24">
+
+                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">
+                    Order summary
+                </h2>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">Subtotal</span>
+                        <span class="font-semibold" id="summary-subtotal">$0.00</span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">Shipping</span>
+                        <span class="font-semibold text-green-600">Free</span>
+                    </div>
+
+                    <div class="border-t border-slate-100 dark:border-slate-700 pt-3 flex justify-between items-center">
+                        <span class="font-bold text-slate-900 dark:text-white">Total</span>
+                        <span class="font-display font-bold text-2xl text-slate-900 dark:text-white" id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+
+                <button id="place-order" class="btn-primary w-full justify-center !py-3 mt-5">
+                    <i class="fa-solid fa-lock"></i>
+                    Place order
+                </button>
+
+                <p class="mt-4 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700 rounded-lg p-3">
+                    <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
+                    Warning: Do not share your details, such as your email or password, with anyone else.
+                </p>
+
+            </aside>
+            <!-- /order summary -->
+
+        </div>
+
+        <!-- Liked products -->
+        <section id="liked-section" class="hidden mt-10">
+            <div class="reveal mb-5">
+                <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">
+                    Products you liked
+                </h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+                    Add your saved products to the cart.
+                </p>
+            </div>
+
+            <div id="liked-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
+        <!-- /liked products -->
+
+    </main>
+    <!-- /checkout section -->
+
+    <!-- Cart drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-700">
+            <h2 class="text-lg font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-blue-600"></i>
+                Your Cart
+            </h2>
+
+            <button id="cart-close" class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="cart-list flex-1 overflow-y-auto px-5 py-4 space-y-3" id="cart-items"></div>
+
+        <div class="border-t border-slate-100 dark:border-slate-700 px-5 py-4 space-y-3 bg-slate-50/60 dark:bg-slate-800/60">
+            <div class="flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400 text-sm">Subtotal</span>
+                <span class="text-xl font-bold" id="cart-subtotal">$0.00</span>
+            </div>
+
+            <a href="checkout.html" class="btn-primary w-full justify-center !py-3">
+                <i class="fa-solid fa-arrow-right-long"></i>
+                Proceed to Checkout
+            </a>
+        </div>
+    </aside>
+    <!-- /cart drawer -->
+
+    <div id="toast" role="status"></div>
+
+    <!-- JavaScript files -->
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

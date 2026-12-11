@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic page information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up — TechHub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind dark mode setting -->
+    <script>
+        tailwind.config = {
+            darkMode: "class"
+        };
+    </script>
+
+    <!-- Load saved theme before page rendering -->
+    <script>
+        (function () {
+            document.documentElement.classList.add("js");
+
+            var savedTheme = localStorage.getItem("techhub_theme");
+            var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+            if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="signup" class="antialiased">
+
+    <!-- Header wrapper -->
+    <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
+            <!-- Website logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-400 text-white flex items-center justify-center text-sm shadow-md shadow-blue-200 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+
+                <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                    Tech<span class="text-blue-600">Hub</span>
+                </span>
+            </a>
+            <!-- /website logo -->
+
+            <!-- Header actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="theme-toggle" title="Toggle dark mode" class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-yellow-300 hover:text-blue-600 hover:border-blue-300 transition-all">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div id="nav-area" class="flex items-center gap-2 sm:gap-3"></div>
+            </div>
+            <!-- /header actions -->
+
+        </div>
+    </header>
+    <!-- /header wrapper -->
+
+    <!-- Auth section -->
+    <main class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 relative overflow-hidden">
+
+        <!-- Decorative blurred shapes -->
+        <div class="hero-blob w-80 h-80 bg-blue-200 dark:bg-blue-900 -top-10 -right-16"></div>
+        <div class="hero-blob w-72 h-72 bg-sky-100 dark:bg-sky-900 bottom-0 -left-16" style="animation-delay:-4s"></div>
+
+        <!-- Auth card -->
+        <div class="w-full max-w-md relative">
+            <div class="reveal bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/60 dark:shadow-slate-900/60 p-7 sm:p-9 transition-colors">
+
+                <!-- Card header -->
+                <div class="text-center mb-7">
+                    <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-400 text-white flex items-center justify-center text-xl mx-auto shadow-lg shadow-blue-200 mb-4">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </span>
+
+                    <h1 class="font-display text-2xl font-bold text-slate-900 dark:text-white">
+                        Create your account
+                    </h1>
+
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+                        Join TechHub and start shopping
+                    </p>
+                </div>
+                <!-- /card header -->
+
+                <!-- Feedback message -->
+                <div id="form-message" class="form-message"></div>
+
+                <!-- Signup form -->
+                <form id="signup-form" novalidate class="space-y-4">
+
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500 text-sm"></i>
+                        <input type="text" name="name" class="form-input" placeholder="Full name" required>
+                    </div>
+
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500 text-sm"></i>
+                        <input type="email" name="email" class="form-input" placeholder="Email address" required>
+                    </div>
+
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500 text-sm"></i>
+                        <input type="password" name="password" class="form-input" placeholder="Password (min. 6 characters)" required>
+                    </div>
+
+                    <div class="relative">
+                        <i class="fa-solid fa-shield-halved absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500 text-sm"></i>
+                        <input type="password" name="confirm" class="form-input" placeholder="Confirm password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full justify-center !py-3 !text-base mt-2">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Sign up
+                    </button>
+
+                </form>
+                <!-- /signup form -->
+
+                <!-- Security note -->
+                <p class="mt-5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700 rounded-lg p-3">
+                    <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
+                    Warning: Do not share your details, such as your email or password, with anyone else.
+                </p>
+                <!-- /security note -->
+
+                <!-- Link to login -->
+                <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-5">
+                    Already have an account?
+                    <a href="login.html" class="text-blue-600 font-semibold hover:underline">
+                        Log in
+                    </a>
+                </p>
+                <!-- /link to login -->
+
+            </div>
+        </div>
+        <!-- /auth card -->
+
+    </main>
+    <!-- /auth section -->
+
+    <!-- Cart drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-700">
+            <h2 class="text-lg font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-blue-600"></i>
+                Your Cart
+            </h2>
+
+            <button id="cart-close" class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="cart-list flex-1 overflow-y-auto px-5 py-4 space-y-3" id="cart-items"></div>
+
+        <div class="border-t border-slate-100 dark:border-slate-700 px-5 py-4 space-y-3 bg-slate-50/60 dark:bg-slate-800/60">
+            <div class="flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400 text-sm">Subtotal</span>
+                <span class="text-xl font-bold" id="cart-subtotal">$0.00</span>
+            </div>
+
+            <a href="checkout.html" class="btn-primary w-full justify-center !py-3">
+                <i class="fa-solid fa-arrow-right-long"></i>
+                Proceed to Checkout
+            </a>
+        </div>
+    </aside>
+    <!-- /cart drawer -->
+
+    <div id="toast" role="status"></div>
+
+    <!-- JavaScript files -->
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
